@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Project - iFutureTech</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Navbar */
+    .navbar {
+      background: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar .brand {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar li {
+      margin-left: 20px;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body class="bg-light">
+
+  <div class="navbar">
+  <div class="brand">🛒 iFutureTech Electronics</div>
+  <ul>
+    <li><a href="{{ url_for('index') }}">Home</a></li>
+    <li><a href="{{ url_for('about') }}">About Us</a></li>
+    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+    {% if session.get('username') %}
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    {% else %}
+      <li><a href="{{ url_for('login') }}">Login</a></li>
+    {% endif %}
+  </ul>
+</div>
+
+  <div class="container py-5">
+    <h2 class="text-center mb-4 text-primary">About This Project</h2>
+    <p class="lead text-center mb-5">A Smart Electronics Store Powered by Flask, Excel & AI-based Sentiment Analysis.</p>
+
+    <div class="row text-center">
+      <div class="col-md-4">
+        <img src="https://img.icons8.com/color/60/online-store.png" alt="E-Commerce Platform" />
+        <h4 class="mt-3">E-Commerce Experience</h4>
+        <p>Users can explore electronics, view product details, and complete secure purchases with ease.</p>
+      </div>
+      <div class="col-md-4">
+        <img src="https://img.icons8.com/color/60/artificial-intelligence.png" alt="AI Driven" />
+        <h4 class="mt-3">AI-Powered Reviews</h4>
+        <p>VADER Sentiment Analyzer scores the tone of each review and converts it into a star-based rating.</p>
+      </div>
+      <div class="col-md-4">
+        <img src="https://img.icons8.com/color/60/microsoft-excel-2019--v1.png" alt="Excel Database" />
+
+        <h4 class="mt-3">Excel as a Database</h4>
+        <p>All user, product, purchase, and review data is managed via structured Excel sheets instead of SQL.</p>
+      </div>
+    </div>
+
+    <div class="row text-center mt-4">
+      <div class="col-md-4">
+        <img src="https://img.icons8.com/color/60/data-configuration.png" alt="Data Analysis" />
+        <h4 class="mt-3">Sentiment + Data Analysis</h4>
+        <p>Reviews are analyzed using polarity scores. The system combines text analytics and statistics to calculate average ratings and user feedback trends.</p>
+      </div>
+      <div class="col-md-4">
+        <img src="https://img.icons8.com/color/60/flask.png" alt="Flask Backend" />
+        <h4 class="mt-3">Flask Backend</h4>
+        <p>The backend uses Flask for user sessions, data routing, template rendering, and secure logic execution.</p>
+      </div>
+      <div class="col-md-4">
+        <img src="https://img.icons8.com/color/60/security-checked.png" alt="Access Control" />
+        <h4 class="mt-3">Secure Access</h4>
+        <p>Only logged-in users can buy or review products. All actions are session-controlled for privacy and data integrity.</p>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="/" class="btn btn-outline-primary">Back to Home</a>
+    </div>
+  </div>
+
+</body>
+</html>

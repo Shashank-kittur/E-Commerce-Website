@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Electronics Store</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f7f9fc;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar .brand {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar li {
+      margin-left: 20px;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    /* Greeting */
+    .welcome {
+      padding: 10px 30px;
+      font-size: 1rem;
+      color: #34495e;
+    }
+
+    /* Grid & Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: fadeIn 0.8s ease-in;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.2em;
+      margin: 0 0 10px;
+      color: #2c3e50;
+    }
+
+    .card p {
+      font-size: 0.95em;
+      color: #555;
+      height: 50px;
+      overflow: hidden;
+    }
+
+    .card a {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      color: #2980b9;
+      font-weight: bold;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<div class="navbar">
+  <div class="brand">🛒 iFutureTech Electronics</div>
+  <ul>
+    <li><a href="{{ url_for('index') }}">Home</a></li>
+    <li><a href="{{ url_for('about') }}">About Us</a></li>
+    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+    {% if session.get('username') %}
+      <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    {% else %}
+      <li><a href="{{ url_for('login') }}">Login</a></li>
+    {% endif %}
+  </ul>
+</div>
+
+<!-- Welcome User -->
+<div class="welcome">
+  {% if session.get('username') %}
+    Welcome, <strong>{{ session['username'] }}</strong>!
+  {% endif %}
+</div>
+
+<!-- Product Grid -->
+<div class="product-grid">
+  {% for product in products %}
+  <div class="card">
+    <img src="{{ url_for('static', filename='images/' + product.image_url) }}" alt="{{ product.name }}">
+    <div class="card-content">
+      <h2>{{ product.name }}</h2>
+      <p>{{ product.description }}</p>
+      <a href="{{ url_for('product_detail', product_id=product.id) }}">View Details →</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+</body>
+</html>
